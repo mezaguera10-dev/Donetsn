@@ -1,0 +1,385 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --coral: lightcoral;
+  --pink: rgb(243, 168, 168);
+  --sky: deepskyblue;
+  --white: #fff;
+  --brown: rgb(41, 1, 1);
+  --bg-light: aliceblue;
+  --radius: 1rem;
+  --transition: 0.4s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: "Poppins", sans-serif;
+  background-color: var(--pink);
+  color: var(--brown);
+}
+
+/* les polices des icônes Font Awesome ne sont plus écrasées */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+}
+
+#navbar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background-color: var(--coral);
+  color: var(--white);
+  text-align: center;
+}
+
+#hlogo {
+  font-size: clamp(1.1rem, 4vw, 1.6rem);
+}
+
+#point {
+  color: var(--sky);
+}
+
+#menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+#menu li {
+  border-radius: var(--radius);
+  transition: background-color var(--transition);
+}
+
+#menu a {
+  display: block;
+  padding: 0.7rem 1rem;
+}
+
+#menu li:hover,
+#menu li:focus-within {
+  background-color: var(--sky);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 2px;
+}
+
+#hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 2rem 1rem;
+  margin-top: 1rem;
+}
+
+#Home {
+  position: absolute;
+  top: -1rem;
+}
+
+/* Les deux images se placent toutes seules selon --img-size :
+   plus besoin de media queries pour les repositionner */
+#cover {
+  --img-size: clamp(140px, 38vw, 340px);
+
+  position: relative;
+  flex-shrink: 0;
+  width: calc(var(--img-size) * 1.5);
+  height: calc(var(--img-size) * 1.5);
+}
+
+#img1,
+#img2 {
+  position: absolute;
+  width: var(--img-size);
+  aspect-ratio: 1 / 1;
+  border: 4px solid var(--white);
+  border-radius: 16px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+#img1 {
+  top: 0;
+  left: 0;
+  background-image: url("./src/fonts/image/sectionhero.jpg");
+}
+
+#img2 {
+  right: 0;
+  bottom: 0;
+  background-image: url("./src/fonts/image/sectionheroo.jpg");
+}
+
+#para {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 650px;
+  text-align: center;
+}
+
+#heroh {
+  font-size: clamp(1.2rem, 4vw, 2rem);
+  line-height: 1.3;
+}
+
+#bleu {
+  color: var(--brown);
+}
+
+#herop {
+  font-size: clamp(0.95rem, 2.4vw, 1.1rem);
+  line-height: 1.8;
+}
+
+#Service,
+#cont {
+  margin: 1.5rem 1rem;
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  color: var(--brown);
+  scroll-margin-top: 1rem;
+}
+
+/* grille : les cartes passent à la ligne toutes seules */
+#box {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 320px));
+  justify-content: center;
+  gap: 2rem;
+  padding: 2rem 1rem;
+  background-color: var(--bg-light);
+}
+
+#card,
+.card {
+  position: relative;
+  height: 450px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background-color: var(--white);
+  box-shadow: 5px 5px 30px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
+
+#image,
+.image {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+#image img,
+.image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition);
+}
+
+/* description : cachée en bas, remonte au survol / au focus */
+#des,
+.des {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1rem;
+  background-color: rgba(255, 255, 255, 0.95);
+  text-align: center;
+  transform: translateY(100%);
+  transition: transform var(--transition);
+}
+
+#card:hover #des,
+#card:focus-within #des,
+.card:hover .des,
+.card:focus-within .des {
+  transform: translateY(0);
+}
+
+#card:hover #image img,
+.card:hover .image img {
+  transform: scale(1.05);
+}
+
+#c1,
+.c1 {
+  color: black;
+  font-size: 1.1rem;
+}
+
+#p1,
+.des .p1 {
+  margin-top: 0.4rem;
+  color: black;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+#btn,
+.btn {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+#b1,
+#b2,
+.b1,
+.b2 {
+  padding: 0.8rem 1.2rem;
+  border: none;
+  border-radius: 2rem;
+  background-color: var(--coral);
+  color: var(--white);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+#b1:hover,
+#b2:hover,
+.b1:hover,
+.b2:hover {
+  background-color: var(--sky);
+}
+
+footer {
+  padding: 2rem 1rem;
+  text-align: center;
+  background-color: var(--coral);
+  color: var(--white);
+}
+
+.h2 {
+  font-size: 1.5rem;
+}
+
+footer .p1 {
+  margin-top: 0.5rem;
+}
+
+.social {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.social a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background-color: #9b4200;
+  transition:
+    background-color var(--transition),
+    transform var(--transition);
+}
+
+.social a:hover {
+  background-color: var(--sky);
+  transform: translateY(-5px);
+}
+
+.social i {
+  font-size: 1.5rem; /* ne touche plus toutes les icônes du site */
+}
+
+@media (min-width: 640px) {
+  #navbar {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 1.5rem 2rem;
+    text-align: left;
+  }
+
+  #hero {
+    padding: 3rem 2rem;
+  }
+
+  #Service,
+  #cont {
+    margin: 2rem;
+  }
+
+  #box {
+    padding: 3rem 2rem;
+  }
+}
+
+@media (min-width: 900px) {
+  #navbar {
+    padding: 2rem 3rem;
+  }
+
+  #hero {
+    flex-direction: row;
+    justify-content: space-evenly;
+    min-height: 650px;
+    margin-top: 2rem;
+  }
+
+  #cover {
+    --img-size: clamp(200px, 24vw, 350px);
+  }
+
+  #para {
+    width: 48%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
